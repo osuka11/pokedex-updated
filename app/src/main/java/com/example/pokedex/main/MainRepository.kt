@@ -79,6 +79,12 @@ class MainRepository(val db: PokeDataBase) {
         }
     }
 
+    suspend fun toggleFavoritePokemon(favoritePokemon: FavoritePokemon){
+        return withContext(Dispatchers.IO){
+            db.favoritePokemonDao.toggleFavorite(favoritePokemon.pokemonId)
+        }
+    }
+
     fun mapTypeFromApi(typeName: String): Pokemon.PokemonType {
         return when (typeName.lowercase()) {
             "normal" -> Pokemon.PokemonType.NORMAL

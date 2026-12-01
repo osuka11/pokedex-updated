@@ -83,12 +83,11 @@ class PokemonDetailFragment : Fragment() {
         viewModel.favoritePokemonList.observe(viewLifecycleOwner) { favorites ->
 
             adapter.updateFavorites(favorites)
-            Log.d("VM",favorites.joinToString { it.id.toString() })
+            //Log.d("VM",favorites.joinToString { it.id.toString() })
 
 
         }
         viewModel.currentPokemon.observe(viewLifecycleOwner, Observer{
-            Log.d("CURR",it.name)
         })
 
         binding.playButton.setOnClickListener {

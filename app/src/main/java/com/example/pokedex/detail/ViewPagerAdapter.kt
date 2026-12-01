@@ -37,7 +37,6 @@ Util.DiffCallBack
         holder: ViewPagerViewHolder,
         position: Int
     ) {
-        Log.d("VM","ADAPTER BIND")
 
         setPokemonData(getItem(position),holder.view, position)
 
@@ -128,12 +127,7 @@ Util.DiffCallBack
 
     }
 
-    private fun setupToolbar(pokemonName: String, binding: ItemPokemonDetailBinding) {
-        val toolbar = binding.detailToolbar
-        toolbar.title = pokemonName
-        toolbar.setNavigationIcon(R.drawable.arrow_back_basic_svgrepo_com)
 
-    }
 
 
     private fun updateFavoriteIcon(

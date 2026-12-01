@@ -56,6 +56,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             fetchPokemonListByDataBase()
 
+
+
         }
 
 
@@ -127,12 +129,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun updateFavoritePokemonList(pokemon: Pokemon){
 
-        Log.d("VM",pokemon.name)
 
         viewModelScope.launch {
+            val favoritePokemon = FavoritePokemon(pokemon.id)
+            repository.toggleFavoritePokemon(favoritePokemon)
+
+            Log.d("FavoriteList",favoritePokemonList.value!!.joinToString{it.id.toString()})
+
+
+
+
+
+
+            /*
+
             if (pokemon.isFavorite(favoritePokemonList.value!!)){
                 repository.deleteFavoritePokemon(FavoritePokemon(pokemon.id))
                 Log.d("VM","DELETE ${pokemon.id}")
+
+
                 //Log.d("VM",favoritePokemonList.value!!.joinToString{it.id.toString()})
 
             }else{
@@ -144,6 +159,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
 
             }
+
+             */
 
         }
 
