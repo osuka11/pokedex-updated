@@ -13,11 +13,12 @@
     android:orientation="vertical">
 
         <androidx.appcompat.widget.Toolbar
+            android:id="@+id/list_tolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/colorPrimary"
             app:title="@string/app_name"
-            app:titleTextColor="@color/white"
+            app:titleTextColor="@color/black"
             android:elevation="4dp">
 
         </androidx.appcompat.widget.Toolbar>

@@ -25,6 +25,13 @@
         <argument
             android:name="limit"
             app:argType="integer" />
+        <action
+            android:id="@+id/action_listFragment_to_favoritesList"
+            app:destination="@id/favoritesList"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
     </fragment>
     <fragment
         android:id="@+id/pokemonDetailFragment"
@@ -48,4 +55,9 @@
             app:popEnterAnim="@anim/enter_from_left"
             app:popExitAnim="@anim/exit_to_right"/>
     </fragment>
+    <fragment
+        android:id="@+id/favoritesList"
+        android:name="com.example.pokedex.FavoritesList"
+        android:label="FavoritesList" />
+
 </navigation>

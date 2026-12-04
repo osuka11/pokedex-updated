@@ -1,14 +1,23 @@
 package com.example.pokedex.list
 
 import android.content.Context
+import android.content.res.Resources
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import com.example.pokedex.R
+
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.pokedex.api.ApiResponseStatus
@@ -39,6 +48,8 @@ class ListFragment : Fragment() {
         }
     }
 
+
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -46,6 +57,8 @@ class ListFragment : Fragment() {
         // Inflate the layout for this fragment
 
         val view =  FragmentListBinding.inflate(inflater)
+
+        view.listTolbar.inflateMenu(R.menu.menu_favorite)
 
 
 
@@ -77,8 +90,6 @@ class ListFragment : Fragment() {
 
          */
 
-
-
         val recycler = view.pokemonRecycler
         recycler.layoutManager = LinearLayoutManager(requireActivity())
         recycler.adapter = adapter
@@ -91,6 +102,24 @@ class ListFragment : Fragment() {
 
             Log.d("List Fragment", viewModel.currentId.value.toString())
             Log.d("List Fragment", viewModel.currentPokemon.value!!.name)
+        }
+        view.listTolbar.setOnMenuItemClickListener { item ->
+            when(item.itemId){
+                R.id.favorite_collection_action->{
+                    findNavController().navigate(ListFragmentDirections.actionListFragmentToFavoritesList())
+                    true
+                }
+                else -> false
+            }
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(view.root) { view, insets ->
+            val statusBars = insets.getInsets(
+                WindowInsetsCompat.Type.statusBars()
+            )
+
+            view.updatePadding(top = statusBars.top)
+            insets
         }
 
 
