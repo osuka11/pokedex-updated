@@ -32,6 +32,7 @@
             app:exitAnim="@anim/exit_to_left"
             app:popEnterAnim="@anim/enter_from_left"
             app:popExitAnim="@anim/exit_to_right"/>
+
     </fragment>
     <fragment
         android:id="@+id/pokemonDetailFragment"
@@ -40,6 +41,10 @@
         tools:layout="@layout/fragment_pokemon_detail" >
         <argument android:name="pokemon"
             app:argType="com.example.pokedex.api.Pokemon" />
+        <argument
+            android:name="favoritesOnly"
+            app:argType="boolean" />
+
     </fragment>
     <fragment
         android:id="@+id/selectionGen"
@@ -58,6 +63,10 @@
     <fragment
         android:id="@+id/favoritesList"
         android:name="com.example.pokedex.FavoritesList"
-        android:label="FavoritesList" />
+        android:label="FavoritesList" >
+        <action
+            android:id="@+id/action_favoritesList_to_pokemonDetailFragment"
+            app:destination="@id/pokemonDetailFragment" />
+    </fragment>
 
 </navigation>

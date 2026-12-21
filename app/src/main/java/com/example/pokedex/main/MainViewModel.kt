@@ -101,6 +101,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun setCurrentPokemon(pokemon: Pokemon){
         _currentPokemon.value = pokemon
+
+        Log.d("PagerDebug", "Setting current Pokemon: ${pokemon.name}")
     }
 
     fun nextPokemon(){

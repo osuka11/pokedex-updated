@@ -16,6 +16,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import androidx.viewpager2.widget.ViewPager2
 import com.example.pokedex.Utils.Util.isFavorite
 import com.example.pokedex.api.FavoritePokemon
@@ -37,7 +39,7 @@ class PokemonDetailFragment : Fragment() {
         )
     }
 
-
+    private val args: PokemonDetailFragmentArgs by navArgs()
 
     @SuppressLint("ClickableViewAccessibility", "NotifyDataSetChanged")
     override fun onCreateView(
@@ -56,16 +58,47 @@ class PokemonDetailFragment : Fragment() {
 
         viewPager.orientation = ViewPager2.ORIENTATION_VERTICAL
 
-        viewModel.pokeList.observe(viewLifecycleOwner, Observer{
-            pokeList ->
-            adapter.submitList(pokeList)
+        val pokemonSource = if (args.favoritesOnly) {
+            viewModel.favoritePokemonList
+        } else {
+            viewModel.pokeList
+        }
+
+        pokemonSource.observe(viewLifecycleOwner) { list ->
+
+            if (args.favoritesOnly && list.isEmpty()){
+                findNavController().popBackStack()
+                return@observe
+            }
+            val previousPosition = viewPager.currentItem
+            Log.d("Reactive Removal","Index deleted: $previousPosition")
             val selectedPokemon = viewModel.currentPokemon.value!!
 
-            val index = pokeList.indexOfFirst {
+            val index = list.indexOfFirst {
                 it.id == selectedPokemon.id
             }
-            viewPager.currentItem = index
-        })
+
+            val newIndex = if (index != -1) {
+                index
+            } else {
+                previousPosition.coerceAtMost(list.lastIndex)
+            }
+
+            adapter.submitList(list){
+
+                viewPager.setCurrentItem(newIndex,false)
+            }
+            Toast.makeText(requireActivity(),selectedPokemon.name, Toast.LENGTH_SHORT).show()
+
+
+            //viewPager.setCurrentItem(index,false)
+
+
+
+
+        }
+
+
         viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback(){
             override fun onPageSelected(position: Int) {
                 val pokemon = adapter.currentList.getOrNull(position)
@@ -75,6 +108,7 @@ class PokemonDetailFragment : Fragment() {
 
             }
         })
+
         adapter.onFavoritePokemonAction = {
             viewModel.updateFavoritePokemonList(it)
 

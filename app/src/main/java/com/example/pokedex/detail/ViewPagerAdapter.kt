@@ -40,6 +40,11 @@ Util.DiffCallBack
 
         setPokemonData(getItem(position),holder.view, position)
 
+        Log.d(
+            "PagerDebug",
+            "Binding position: $position - ${getItem(position).name}"
+        )
+
         //setupToolbar(getItem(position).name,holder.view)
     }
     init {
