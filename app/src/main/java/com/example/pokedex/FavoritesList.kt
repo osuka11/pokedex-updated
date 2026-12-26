@@ -13,6 +13,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.room.InvalidationTracker
 import com.example.pokedex.api.Pokemon
 import com.example.pokedex.databinding.FragmentFavoritesListBinding
 import com.example.pokedex.list.ListFragment.PokemonSelectedListener
@@ -20,6 +21,7 @@ import com.example.pokedex.list.PokemonAdapter
 import com.example.pokedex.main.MainViewModel
 import com.example.pokedex.main.MainViewModelFactory
 import kotlin.getValue
+
 
 
 class FavoritesList : Fragment() {
@@ -66,6 +68,14 @@ class FavoritesList : Fragment() {
         val recycler = binding.pokemonFavoriteRecycler
         recycler.layoutManager = LinearLayoutManager(requireActivity())
         recycler.adapter = adapter
+
+        viewModel.favoritePokemonList.observe(requireActivity(), Observer{
+            list ->
+            if (list.isNullOrEmpty()){
+                binding.pokemonFavoriteRecycler.visibility = View.GONE
+                binding.emptyFavoriteListState.visibility = View.VISIBLE
+            }
+        })
 
         adapter.onItemClickListener = {
             pokemonFavoriteSelectedListener.onPokemonFavoriteSelected(it)

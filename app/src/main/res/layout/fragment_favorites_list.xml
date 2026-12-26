@@ -25,7 +25,47 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/pokemon_favorite_recycler"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:visibility="visible"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/emptyFavoriteList_state"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:layout_gravity="center_horizontal">
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/heart3"
+                android:layout_gravity="center">
+
+
+
+            </ImageView>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No Favorites yet"
+                android:layout_gravity="center"
+                android:fontFamily="sans-serif-black"
+                android:layout_margin="10dp"
+                android:textSize="20sp">
+
+            </TextView>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add your favorite Pokémon by tapping the heart icon on their detail page."
+                android:layout_gravity="center"
+                android:fontFamily="sans-serif"
+                android:layout_margin="10dp"
+                android:textSize="16sp">
+
+            </TextView>
+
+        </LinearLayout>
 
         <ProgressBar
             android:id="@+id/progress_bar_favorites"

@@ -27,6 +27,8 @@ import com.example.pokedex.main.MainViewModelFactory
 import kotlinx.coroutines.launch
 import okhttp3.internal.notify
 import okhttp3.internal.notifyAll
+import com.example.pokedex.R
+
 
 class PokemonDetailFragment : Fragment() {
     private lateinit var binding: FragmentPokemonDetailBinding
@@ -63,11 +65,12 @@ class PokemonDetailFragment : Fragment() {
         } else {
             viewModel.pokeList
         }
+            pokemonSource.observe(viewLifecycleOwner) { list ->
 
-        pokemonSource.observe(viewLifecycleOwner) { list ->
+            if (args.favoritesOnly && list.isNullOrEmpty()){
+                findNavController().popBackStack(R.id.listFragment,false)
 
-            if (args.favoritesOnly && list.isEmpty()){
-                findNavController().popBackStack()
+
                 return@observe
             }
             val previousPosition = viewPager.currentItem
